@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculating Rate of Reaction - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .gradient-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+
+        .collision-container {
+            height: 200px;
+            background: #1e293b;
+            border-radius: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .input-correct { border: 2px solid #22c55e !important; }
+        .input-incorrect { border: 2px solid #ef4444 !important; }
+
+        .tangent-line {
+            stroke: #ef4444;
+            stroke-width: 2;
+            stroke-dasharray: 4;
+        }
+
+        .apparatus-label {
+            font-size: 10px;
+            font-weight: 600;
+            fill: #64748b;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header -->
+    <header class="gradient-header text-white py-12 px-6 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 uppercase tracking-wider">Calculating Rate of Reaction</h1>
+        <div class="max-w-2xl mx-auto flex flex-wrap justify-center gap-4 text-sm md:text-base">
+            <span class="bg-white/20 px-3 py-1 rounded-full">Rate of reaction</span>
+            <span class="bg-white/20 px-3 py-1 rounded-full">Collision theory</span>
+            <span class="bg-white/20 px-3 py-1 rounded-full">Reactants</span>
+            <span class="bg-white/20 px-3 py-1 rounded-full">Products</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6 space-y-12">
+
+        <!-- Learning Objectives -->
+        <section class="card p-8 border-l-8 border-blue-500">
+            <h2 class="text-2xl font-bold mb-4 text-blue-800">Learning Objectives</h2>
+            <ul class="space-y-2">
+                <li class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Describe how to calculate rate of reaction.
+                </li>
+                <li class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Describe how to measure the rate of reaction.
+                </li>
+                <li class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Explain the collision theory.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Intro -->
+        <section class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6">What is Rate of Reaction?</h2>
+                <p class="text-lg leading-relaxed mb-4">
+                    Everyday examples are all around us. Some have a <span class="font-bold text-orange-600">fast rate</span> like combustion, while others have a <span class="font-bold text-slate-500">slow rate</span> like rusting.
+                </p>
+                <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400 mb-6">
+                    <p class="font-semibold text-blue-900 italic">"Rate = Amount of Reactant used OR Product made / Time taken"</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-white shadow-sm border rounded-lg">
+                        <p class="text-sm text-slate-500 uppercase font-bold">Units</p>
+                        <p class="text-xl font-mono text-center">g/s • cm³/s • mol/s</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-6 space-y-4">
+                <h3 class="font-bold text-lg">Ways to Monitor Rate:</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3 bg-slate-100 rounded text-center">🎨 Colour Change</div>
+                    <div class="p-3 bg-slate-100 rounded text-center">⚖️ Mass Change</div>
+                    <div class="p-3 bg-slate-100 rounded text-center">🎈 Gas Volume</div>
+                    <div class="p-3 bg-slate-100 rounded text-center">💡 Light Emitted</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASK 1: Knowledge & Calculation -->
+        <section class="card p-8 bg-slate-50 border border-slate-200">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3 text-blue-800">
+                <span class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center text-sm">TASK 1</span>
+                Knowledge & Calculation
+            </h2>
+            
+            <div class="space-y-8">
+                <!-- Q1 & Q2 -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <label class="font-semibold">1. State the units used for measuring rate of reaction:</label>
+                        <input type="text" id="t1q1" class="w-full p-2 border rounded-lg" placeholder="e.g. g/s, cm³/s...">
+                        <button onclick="checkTask1Text('t1q1', ['g/s', 'cm3/s', 'mol/s', 'cm³/s'])" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Check</button>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="font-semibold">2. State the ways of monitoring the rate of reaction:</label>
+                        <input type="text" id="t1q2" class="w-full p-2 border rounded-lg" placeholder="e.g. colour change, mass...">
+                        <button onclick="checkTask1Text('t1q2', ['colour', 'mass', 'volume', 'gas', 'light'])" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Check</button>
+                    </div>
+                </div>
+
+                <hr class="border-slate-300">
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-medium text-slate-700">3. In a reaction between CaCO₃ and HCl, a student recorded 80cm³ of CO₂ in 20s. Calculate the rate:</p>
+                    <div class="flex items-center gap-3">
+                        <input type="number" id="t1q3" class="w-32 p-2 border rounded-lg" placeholder="Answer">
+                        <span class="font-bold">cm³/s</span>
+                        <button onclick="checkTask1Numeric('t1q3', 4)" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Check</button>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-medium text-slate-700">4. To decompose H₂O₂, a student recorded 180 cm³ of O₂ in 2 mins. Calculate the rate in cm³/s:</p>
+                    <div class="flex items-center gap-3">
+                        <input type="number" id="t1q4" class="w-32 p-2 border rounded-lg" placeholder="Answer">
+                        <span class="font-bold">cm³/s</span>
+                        <button onclick="checkTask1Numeric('t1q4', 1.5)" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Check</button>
+                    </div>
+                    <p class="text-xs text-slate-500 italic">Tip: Convert minutes to seconds first!</p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-4">
+                    <p class="font-medium text-slate-700">5. In a reaction between Mg and HCl, a student recorded 50g of H₂ in 10s. Calculate the rate in:</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold">a. g/s</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="t1q5a" class="w-32 p-2 border rounded-lg" placeholder="Value">
+                                <button onclick="checkTask1Numeric('t1q5a', 5)" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Check</button>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold">b. mol/s (H=1)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="t1q5b" class="w-32 p-2 border rounded-lg" placeholder="Value">
+                                <button onclick="checkTask1Numeric('t1q5b', 2.5)" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Check</button>
+                            </div>
+                            <p class="text-[10px] text-slate-500 italic">Mr of H₂ = 2. Moles = 50 / 2 = 25. Rate = 25 / 10.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Measuring the Rate of Reaction -->
+        <section class="space-y-8">
+            <h2 class="text-3xl font-bold text-center">Measuring the Rate</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Method 1: Volume of Gas -->
+                <div class="card p-6 flex flex-col">
+                    <h3 class="text-xl font-bold mb-4 text-blue-700">1. Measuring Volume of Gas</h3>
+                    <div class="bg-slate-50 p-4 rounded-xl mb-4 border border-slate-200">
+                        <svg viewBox="0 0 300 150" class="w-full h-auto">
+                            <!-- Conical Flask -->
+                            <path d="M50 130 L90 130 L80 80 L60 80 Z" fill="none" stroke="#334155" stroke-width="2"/>
+                            <rect x="62" y="65" width="16" height="15" fill="none" stroke="#334155" stroke-width="2"/>
+                            <!-- Delivery Tube -->
+                            <path d="M70 70 L70 40 L200 40 L200 70" fill="none" stroke="#94a3b8" stroke-width="3"/>
+                            <!-- Gas Syringe -->
+                            <rect x="170" y="70" width="60" height="20" rx="2" fill="none" stroke="#334155" stroke-width="2"/>
+                            <rect x="230" y="75" width="40" height="10" fill="#cbd5e1"/>
+                            <!-- Labels -->
+                            <text x="35" y="145" class="apparatus-label">Conical Flask</text>
+                            <text x="110" y="35" class="apparatus-label">Delivery Tube</text>
+                            <text x="175" y="105" class="apparatus-label">Gas Syringe</text>
+                        </svg>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">Record the volume of gas produced per unit time. Best for reactions where gas is a product.</p>
+                    <div class="mt-auto p-3 bg-blue-50 rounded-lg border border-blue-100 text-center font-mono text-sm text-blue-800">
+                        Rate (cm³/s) = Volume of gas (cm³) / time (s)
+                    </div>
+                </div>
+
+                <!-- Method 2: Change in Mass -->
+                <div class="card p-6 flex flex-col">
+                    <h3 class="text-xl font-bold mb-4 text-blue-700">2. Measuring Change in Mass</h3>
+                    <div class="bg-slate-50 p-4 rounded-xl mb-4 border border-slate-200">
+                        <svg viewBox="0 0 300 150" class="w-full h-auto">
+                            <!-- Digital Balance -->
+                            <rect x="100" y="120" width="100" height="20" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                            <rect x="130" y="125" width="40" height="10" fill="#fff" stroke="#94a3b8"/>
+                            <text x="135" y="133" style="font-size: 7px; font-weight: bold;">74.52g</text>
+                            <!-- Conical Flask -->
+                            <path d="M130 120 L170 120 L160 70 L140 70 Z" fill="none" stroke="#334155" stroke-width="2"/>
+                            <!-- Escaping Gas bubbles -->
+                            <circle cx="150" cy="55" r="2" fill="#94a3b8" opacity="0.6"/>
+                            <circle cx="155" cy="45" r="2" fill="#94a3b8" opacity="0.4"/>
+                            <circle cx="145" cy="35" r="2" fill="#94a3b8" opacity="0.2"/>
+                            <!-- Labels -->
+                            <text x="115" y="148" class="apparatus-label">Scale Balance</text>
+                            <text x="165" y="90" class="apparatus-label">Flask</text>
+                        </svg>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">Record the decrease in mass as gas escapes the vessel over time. Highly accurate for heavy gases.</p>
+                    <div class="mt-auto p-3 bg-blue-50 rounded-lg border border-blue-100 text-center font-mono text-sm text-blue-800">
+                        Rate (g/s) = Change in mass (g) / time (s)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Collision Theory (Detailed) -->
+        <section class="space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4">The Collision Theory</h2>
+                <p class="text-slate-600 italic">"During a chemical reaction, if particles collide with enough energy to overcome the activation energy, the collision will be successful forming products."</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 bg-blue-50 rounded-xl border-t-4 border-blue-500">
+                    <h3 class="font-bold text-blue-900 mb-2">1. Activation Energy</h3>
+                    <p class="text-sm text-blue-800">The <strong>minimum energy</strong> needed for the reaction to take place. Without this, particles just bounce off each other.</p>
+                </div>
+                <div class="p-6 bg-purple-50 rounded-xl border-t-4 border-purple-500">
+                    <h3 class="font-bold text-purple-900 mb-2">2. Orientation</h3>
+                    <p class="text-sm text-purple-800">The likelihood of a successful collision also depends on the <strong>angle</strong> at which particles hit.</p>
+                </div>
+                <div class="p-6 bg-orange-50 rounded-xl border-t-4 border-orange-500">
+                    <h3 class="font-bold text-orange-900 mb-2">3. Head-On Collisions</h3>
+                    <p class="text-sm text-orange-800">A <strong>head-on</strong> collision increases the chance of a successful reaction compared to a glancing blow.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <!-- Successful vs Unsuccessful Visuals -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-slate-700">Visualizing Collisions</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-center gap-4 p-4 border rounded-lg bg-emerald-50 border-emerald-200">
+                            <div class="flex-shrink-0 bg-white p-2 rounded shadow-inner">
+                                <svg width="60" height="40">
+                                    <circle cx="15" cy="20" r="8" fill="#3b82f6"/>
+                                    <circle cx="45" cy="20" r="8" fill="#ef4444"/>
+                                    <path d="M22 15 L38 25 M22 25 L38 15" stroke="orange" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-emerald-900">Successful Collision</p>
+                                <p class="text-xs text-emerald-700">High Energy + Correct Orientation = Products formed.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 border rounded-lg bg-rose-50 border-rose-200">
+                            <div class="flex-shrink-0 bg-white p-2 rounded shadow-inner">
+                                <svg width="60" height="40">
+                                    <circle cx="15" cy="12" r="8" fill="#3b82f6"/>
+                                    <circle cx="45" cy="28" r="8" fill="#ef4444"/>
+                                    <path d="M25 12 L35 20" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-rose-900">Unsuccessful Collision</p>
+                                <p class="text-xs text-rose-700">Low Energy or Bad Orientation = Particles bounce back.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-4 flex flex-col items-center justify-center bg-slate-900">
+                    <p class="text-white text-xs font-bold mb-3 uppercase tracking-widest">Interactive Simulator</p>
+                    <div class="collision-container w-full" id="animBox">
+                        <div id="statusLabel" class="absolute top-2 left-2 text-white text-[10px] font-bold uppercase tracking-widest bg-black/40 px-2 py-1 rounded">Simulation Idle</div>
+                    </div>
+                    <button onclick="runCollisionSim()" class="mt-4 bg-white text-slate-900 px-6 py-2 rounded-full font-bold hover:bg-blue-100 transition shadow-lg">Fire Particles</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Graphs & Tangents -->
+        <section class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-2">Calculating Rate from Graphs</h2>
+                <p class="text-slate-600">Understanding gradients and drawing tangents.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-8">
+                    <h3 class="text-xl font-bold mb-4 text-blue-800">How to find the rate at a specific time:</h3>
+                    <ol class="space-y-4 list-decimal list-inside text-slate-700 text-sm">
+                        <li>Find the <strong>time</strong> point on the x-axis and move up to the curve.</li>
+                        <li>Draw a <strong>tangent</strong> (a straight line that just touches the curve at that point).</li>
+                        <li>Pick two points on the tangent line to make a large <strong>triangle</strong>.</li>
+                        <li>Calculate the <strong>gradient</strong> of that line:
+                            <div class="mt-2 p-3 bg-slate-100 rounded font-mono text-center text-sm">
+                                Rate = Change in volume or mass / Change in time
+                            </div>
+                        </li>
+                    </ol>
+                    <div class="mt-6 p-4 bg-amber-50 rounded-lg border-l-4 border-amber-400 text-sm">
+                        <p class="font-bold text-amber-800 uppercase">Key Observation</p>
+                        <p>From the graph, the rate is <strong>fastest at the beginning</strong> because the line is steepest. It plateaus when the reaction finishes.</p>
+                    </div>
+                </div>
+
+                <div class="card p-6 flex flex-col items-center border">
+                    <p class="font-bold text-slate-500 mb-4 uppercase text-[10px]">Tangent Example</p>
+                    <svg viewBox="0 0 200 160" class="w-full h-auto bg-slate-50 rounded-lg">
+                        <line x1="20" y1="130" x2="180" y2="130" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="20" y1="130" x2="20" y2="20" stroke="#cbd5e1" stroke-width="1"/>
+                        <path d="M20 130 Q 50 30, 160 30" fill="none" stroke="#3b82f6" stroke-width="3" />
+                        <line x1="10" y1="145" x2="80" y2="10" class="tangent-line" />
+                        <path d="M40 85 L80 85 L80 10" fill="none" stroke="#ef4444" stroke-width="1" />
+                        <text x="85" y="45" font-size="8" class="fill-red-500 font-bold">Change in Y</text>
+                        <text x="45" y="95" font-size="8" class="fill-red-500 font-bold">Change in X</text>
+                        <text x="80" y="145" font-size="10">Time (s)</text>
+                        <text x="10" y="80" font-size="10" transform="rotate(-90 10,80)">Amount</text>
+                        <circle cx="45" cy="75" r="3" fill="#ef4444"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 2: Magnesium + Sulphuric Acid -->
+        <section class="card p-8 bg-slate-800 text-white shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <span class="bg-blue-500 text-white w-10 h-10 rounded-full flex items-center justify-center text-sm">TASK 2</span>
+                Magnesium + Sulphuric Acid Experiment
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <p class="text-slate-300">A graph of hydrogen gas produced was drawn. Use it to answer:</p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <label class="block text-sm font-bold text-blue-400 uppercase mb-2">1. Max Volume produced?</label>
+                            <div class="flex gap-2">
+                                <input type="number" id="t2q1" class="bg-white text-slate-900 px-3 py-2 rounded flex-1" placeholder="Value...">
+                                <span class="self-center">cm³</span>
+                                <button onclick="checkT2(1, 40)" class="bg-blue-500 px-4 py-2 rounded font-bold">Check</button>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <label class="block text-sm font-bold text-blue-400 uppercase mb-2">2. How long did it take to finish?</label>
+                            <div class="flex gap-2">
+                                <input type="number" id="t2q2" class="bg-white text-slate-900 px-3 py-2 rounded flex-1" placeholder="Time...">
+                                <span class="self-center">s</span>
+                                <button onclick="checkT2(2, 40)" class="bg-blue-500 px-4 py-2 rounded font-bold">Check</button>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <label class="block text-sm font-bold text-blue-400 uppercase mb-2">3. Mean rate of reaction?</label>
+                            <div class="flex gap-2">
+                                <input type="number" id="t2q3" class="bg-white text-slate-900 px-3 py-2 rounded flex-1" placeholder="Rate...">
+                                <span class="self-center">cm³/s</span>
+                                <button onclick="checkT2(3, 1)" class="bg-blue-500 px-4 py-2 rounded font-bold">Check</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl shadow-inner">
+                    <svg viewBox="0 0 240 180" class="w-full h-auto">
+                        <line x1="30" y1="20" x2="30" y2="150" stroke="#334155" stroke-width="2"/>
+                        <text x="5" y="15" font-size="8" class="fill-slate-600">Vol (cm³)</text>
+                        <text x="15" y="150" font-size="8">0</text>
+                        <text x="15" y="30" font-size="8">40</text>
+                        <line x1="30" y1="150" x2="220" y2="150" stroke="#334155" stroke-width="2"/>
+                        <text x="200" y="165" font-size="8" class="fill-slate-600">Time (s)</text>
+                        <text x="30" y="160" font-size="8">0</text>
+                        <text x="170" y="160" font-size="8">40</text>
+                        <path d="M30 150 C 70 60, 140 30, 170 30 L 220 30" fill="none" stroke="#2563eb" stroke-width="3" />
+                        <line x1="170" y1="30" x2="170" y2="150" stroke="#94a3b8" stroke-dasharray="2"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 py-12 mt-12 text-center text-slate-500 border-t">
+        <p>&copy; 2024 Interactive Chemistry Lesson | STEMatrix Education Materials</p>
+    </footer>
+
+    <script>
+        // Task 1 Helper Functions
+        function checkTask1Numeric(id, correct) {
+            const input = document.getElementById(id);
+            const val = parseFloat(input.value);
+            if (val === correct) {
+                input.classList.add('input-correct');
+                input.classList.remove('input-incorrect');
+            } else {
+                input.classList.add('input-incorrect');
+                input.classList.remove('input-correct');
+            }
+        }
+
+        function checkTask1Text(id, keywords) {
+            const input = document.getElementById(id);
+            const val = input.value.toLowerCase();
+            const found = keywords.some(k => val.includes(k.toLowerCase()));
+            if (found && val.trim().length > 0) {
+                input.classList.add('input-correct');
+                input.classList.remove('input-incorrect');
+            } else {
+                input.classList.add('input-incorrect');
+                input.classList.remove('input-correct');
+            }
+        }
+
+        function checkT2(qNum, correctVal) {
+            const input = document.getElementById(`t2q${qNum}`);
+            const val = parseFloat(input.value);
+            if (val === correctVal) {
+                input.classList.add('input-correct');
+                input.classList.remove('input-incorrect');
+            } else {
+                input.classList.add('input-incorrect');
+                input.classList.remove('input-correct');
+            }
+        }
+
+        function runCollisionSim() {
+            const box = document.getElementById('animBox');
+            box.innerHTML = '<div id="statusLabel" class="absolute top-2 left-2 text-white text-[10px] font-bold uppercase tracking-widest bg-black/40 px-2 py-1 rounded"></div>';
+            
+            const isSuccessful = Math.random() > 0.5;
+            const p1 = document.createElement('div');
+            const p2 = document.createElement('div');
+            p1.className = 'particle bg-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.8)]';
+            p2.className = 'particle bg-red-400 shadow-[0_0_10px_rgba(239,68,68,0.8)]';
+            box.appendChild(p1);
+            box.appendChild(p2);
+
+            let x1 = 20, x2 = 300, y = 90;
+            const interval = setInterval(() => {
+                x1 += 7; x2 -= 7;
+                p1.style.left = x1 + 'px'; p1.style.top = y + 'px';
+                p2.style.left = x2 + 'px'; p2.style.top = y + 'px';
+
+                if (x1 >= x2 - 20) {
+                    clearInterval(interval);
+                    if (isSuccessful) {
+                        p1.className = 'particle bg-yellow-400 scale-150 transition-all duration-300 opacity-0';
+                        p2.className = 'particle bg-yellow-400 scale-[2.5] transition-all duration-500';
+                        document.getElementById('statusLabel').innerText = "SUCCESSFUL COLLISION!";
+                        document.getElementById('statusLabel').classList.replace('bg-black/40', 'bg-green-600');
+                    } else {
+                        document.getElementById('statusLabel').innerText = "UNSUCCESSFUL: INSUFFICIENT ENERGY";
+                        let bounce = 0;
+                        const bInt = setInterval(() => {
+                            x1 -= 5; x2 += 5;
+                            p1.style.left = x1 + 'px'; p2.style.left = x2 + 'px';
+                            if (++bounce > 15) clearInterval(bInt);
+                        }, 20);
+                    }
+                }
+            }, 20);
+        }
+    </script>
+</body>
+</html>
